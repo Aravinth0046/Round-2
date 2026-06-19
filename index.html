@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h3>Turn for</h3>
+        <div class="turnbox align">X</div>
+        <div class="turnbox align">O</div>
+        <div class="bg"></div>
+    </div>
+
+    <!-- Scoreboard -->
+    <div class="scoreboard">
+        <div>X Score: <span id="x-score">0</span></div>
+        <div>O Score: <span id="o-score">0</span></div>
+    </div>
+
+    <div class="main">
+        <div class="box align"></div>
+        <div class="box align"></div>
+        <div class="box align"></div>
+        <div class="box align"></div>
+        <div class="box align"></div>
+        <div class="box align"></div>
+        <div class="box align"></div>
+        <div class="box align"></div>
+        <div class="box align"></div>
+    </div>
+
+    <h2 id="results"></h2>
+
+    <button id="play-again">Play Again</button>
+    <button id="reset-score">Reset Score</button>
+
+    <script src="./app.js"></script>
+</body>
+</html>
