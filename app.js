@@ -5,6 +5,7 @@ let isGameOver = false;
 
 let xScore = 0;
 let oScore = 0;
+let draw = 0;
 
 boxes.forEach(box => {
 
@@ -37,6 +38,7 @@ function changeTurn() {
     }
 }
 
+
 function checkWin() {
 
     let winConditions = [
@@ -56,34 +58,46 @@ function checkWin() {
         let v1 = boxes[winConditions[i][1]].innerHTML;
         let v2 = boxes[winConditions[i][2]].innerHTML;
 
-        if (v0 !== "" && v0 === v1 && v0 === v2) {
+        if(xScore + oScore + draw < 5){
 
-            isGameOver = true;
-
-            document.querySelector("#results").innerHTML =
-                turn + " Wins 🎉";
-
-            document.querySelector("#play-again").style.display =
-                "inline-block";
-
-            if (turn === "X") {
-                xScore++;
-                document.querySelector("#x-score").innerHTML = xScore;
-            } else {
-                oScore++;
-                document.querySelector("#o-score").innerHTML = oScore;
+            if (v0 !== "" && v0 === v1 && v0 === v2) {
+    
+                isGameOver = true;
+    
+                document.querySelector("#results").innerHTML =
+                    turn + " Wins 🎉";
+    
+                document.querySelector("#play-again").style.display =
+                    "inline-block";
+    
+                
+                if (turn === "X") {
+                    xScore++;
+                    document.querySelector("#x-score").innerHTML = xScore;
+                } else {
+                    oScore++;
+                    document.querySelector("#o-score").innerHTML = oScore;
+                }
+    
+                for (let j = 0; j < 3; j++) {
+    
+                    boxes[winConditions[i][j]].style.backgroundColor =
+                        "blue";
+    
+                    boxes[winConditions[i][j]].style.color =
+                        "white";
+                }
+    
+                break;
             }
+        }
+        else{
 
-            for (let j = 0; j < 3; j++) {
-
-                boxes[winConditions[i][j]].style.backgroundColor =
-                    "blue";
-
-                boxes[winConditions[i][j]].style.color =
-                    "white";
-            }
-
+            let win = xScore > oScore?"X is the over all winner":"O is the over all winner";
+            document.querySelector("#overallwinner").innerHTML=win;
+            document.querySelector("#chance").innerHTML="Your chances are over click reset to continue";
             break;
+            
         }
     }
 }
@@ -104,7 +118,8 @@ function checkDraw() {
         if (isDraw) {
 
             isGameOver = true;
-
+            draw++;
+            document.querySelector("#draw").innerHTML=draw;
             document.querySelector("#results").innerHTML =
                 "It's a Draw 🤝";
 
@@ -138,9 +153,11 @@ document.querySelector("#reset-score").addEventListener("click", () => {
 
     xScore = 0;
     oScore = 0;
+    draw = 0;
 
     document.querySelector("#x-score").innerHTML = xScore;
     document.querySelector("#o-score").innerHTML = oScore;
+    document.querySelector("#draw").innerHTML=draw;
 
     isGameOver = false;
     turn = "X";
@@ -148,6 +165,10 @@ document.querySelector("#reset-score").addEventListener("click", () => {
     document.querySelector(".bg").style.left = "0px";
 
     document.querySelector("#results").innerHTML = "";
+
+    document.querySelector("#overallwinner").innerHTML="";
+
+    document.querySelector("#chance").innerHTML="";
 
     document.querySelector("#play-again").style.display = "none";
 
